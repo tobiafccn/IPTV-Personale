@@ -34,7 +34,15 @@ Il programma `build_playlist.py` ricrea la playlist ogni giorno usando i collega
 
 Il workflow `.github/workflows/aggiorna.yml` può essere avviato anche manualmente dalla scheda **Actions**. Se la sorgente non contiene uno dei canali approvati, la generazione fallisce senza sostituire la playlist precedentemente funzionante.
 
-**Nota TiViMate Free:** se `Aggiorna playlist` è bloccato, rimuovi e reinserisci la stessa playlist M3U. Eliminare una playlist può cancellare i preferiti locali.
+### Aggiornamento automatico della guida nei lettori
+
+**Problema osservato (9 dicembre 2026):** in TiViMate Free su Fire TV la guida programmi inizialmente compare, poi dopo alcuni giorni scompare. Reimportare la stessa M3U la fa ricomparire, ma nell'installazione provata il comando di aggiornamento risulta bloccato senza Premium. La reimportazione non è una soluzione stabile e può far perdere preferiti o impostazioni locali.
+
+Il [workflow di generazione](https://github.com/tobiafccn/IPTV-Personale/actions/runs/48347688654) ha pubblicato un nuovo XMLTV con dati verificati il 9 dicembre. La pubblicazione su GitHub e il rinnovo della guida nel lettore sono due passaggi distinti: l'esito indica che la guida viene generata, non che il lettore la riscarichi. La copertura futura dipende anche dalle fonti XMLTV.
+
+**Obiettivo aperto:** trovare un lettore gratuito che importi una M3U da URL e la guida XMLTV compressa del progetto, e aggiorni automaticamente l'EPG senza abbonamento o reimportazione manuale. Valutare prima l'app IPTV disponibile sul televisore LG, mantenendo TiViMate e i suoi preferiti come riserva; Fire TV resta un'alternativa se l'app LG non supera la prova.
+
+**Prova di accettazione:** importare [la playlist M3U](./playlist-rock-tv.m3u) e, se necessario, [la guida XMLTV](./epg-rock-tv.xml.gz) come fonte EPG separata. Dopo almeno due pubblicazioni della guida e 3–5 giorni di utilizzo normale, verificare su canali con dati a monte che compaiano programmi nuovi senza premere Aggiorna o reimportare la playlist. Registrare app, versione, dispositivo e risultato. Nessuna alternativa è ancora confermata.
 
 ## Flussi sperimentali
 
